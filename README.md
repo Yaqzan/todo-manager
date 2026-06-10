@@ -41,7 +41,7 @@ cd frontend && npm test
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph frontend [React frontend]
         UI[Components] --> TQ[TanStack Query hooks] --> AC[Typed API client]
     end
@@ -49,7 +49,7 @@ flowchart LR
         MW[Middleware: exception handler, CORS, rate limiter] --> C[TodosController]
         C --> S[TodoService] --> EF[(EF Core + SQLite)]
     end
-    AC -- "JSON over HTTP (problem+json on errors)" --> MW
+    AC -- "JSON over HTTP, problem+json on errors" --> MW
 ```
 
 **Backend layering** — each layer has one job:
