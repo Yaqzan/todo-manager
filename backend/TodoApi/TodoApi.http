@@ -1,0 +1,47 @@
+@host = http://localhost:5050
+
+### List todos (first page, newest first)
+GET {{host}}/api/todos
+
+### List with filtering, search, sorting, and pagination
+GET {{host}}/api/todos?status=pending&search=test&sortBy=dueDate&sortDir=asc&page=1&pageSize=10
+
+### Get a single todo (replace the id)
+GET {{host}}/api/todos/00000000-0000-0000-0000-000000000000
+
+### Create a todo
+POST {{host}}/api/todos
+Content-Type: application/json
+
+{
+  "title": "Try the .http file",
+  "description": "Runnable from VS Code (REST Client extension) or Rider.",
+  "priority": "high",
+  "dueDate": "2026-06-30"
+}
+
+### Create — validation failure (empty title → 400 ValidationProblemDetails)
+POST {{host}}/api/todos
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### Update a todo (replace the id)
+PUT {{host}}/api/todos/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+{
+  "title": "Updated title",
+  "description": null,
+  "status": "completed",
+  "priority": "medium",
+  "dueDate": null
+}
+
+### Delete a todo (replace the id)
+DELETE {{host}}/api/todos/00000000-0000-0000-0000-000000000000
+
+### Health check
+GET {{host}}/health
